@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - >-
+      test -n "$HOME" && test -d "$HOME/public_html" && test ! -L "$HOME/public_html" &&
+      test -f site/index.html && test -f site/.htaccess &&
+      /bin/cp -R site/. "$HOME/public_html/"

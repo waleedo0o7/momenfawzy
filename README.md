@@ -56,11 +56,37 @@ founder portrait is processed by Astro from the local source asset.
 
 ## Deployment
 
-Run `npm run validate`, then upload the contents of `dist/` to the hosting document root (commonly
-`public_html/`). The production output is fully static and does not require Node.js on the server.
-The generated `.htaccess` assigns one-year immutable caching to Astro's fingerprinted `/_astro/`
-assets, revalidates HTML on every visit, and enables text compression when the corresponding Apache
-modules are available. Upload hidden files so this configuration reaches the document root.
+### GitHub Actions and cPanel
+
+Push to `main`, then wait for **Publish cPanel branch** in GitHub Actions to finish successfully.
+The workflow validates the site and updates `cpanel` when the build changes. That branch contains
+the ready-to-serve files under `site/` and the root `.cpanel.yml` deployment recipe. GitHub Actions
+does not update the live site. The host serves static files and does not need Node.js.
+
+**One-time setup**
+
+1. Back up the existing `public_html` files, including hidden files such as `.htaccess`.
+2. After the first successful workflow run, open **cPanel → Git Version Control → Create**.
+   Enable **Clone a Repository**, use `https://github.com/waleedo0o7/momenfawzy.git` as the clone
+   URL, and choose a path outside `public_html`, such as `repositories/momenfawzy` in the cPanel
+   account's home directory. For a private repository, have the host configure authenticated Git
+   access before cloning.
+3. Open **Manage → Basic Information**, select `cpanel` under **Checked-Out Branch**, then click
+   **Update**. Verify that `cpanel` is the currently checked-out branch.
+
+**Publish a release**
+
+1. In **Manage → Pull or Deploy**, click **Update from Remote**. Confirm that **HEAD Commit**
+   matches the intended commit on the GitHub `cpanel` branch.
+2. Click **Deploy HEAD Commit**. Check that **Last Deployed SHA** matches that commit, then open
+   the homepage and a changed route on the live site.
+
+The recipe copies the contents of `site/`, including `.htaccess`, into the account's existing
+`public_html`. It overwrites matching files and leaves older files in place. The `.htaccess`
+sets cache rules for HTML and fingerprinted assets and enables compression when Apache supports it.
+
+See the [cPanel Git Version Control guide](https://docs.cpanel.net/cpanel/files/git-version-control/)
+for the Git interface and deployment status fields.
 
 ## Typography
 
