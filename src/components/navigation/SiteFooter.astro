@@ -39,9 +39,14 @@ const currentYear = new Date().getFullYear();
       <p>
         &copy; {currentYear} {SITE_NAME}. All rights reserved.
       </p>
-      <a href="/contact/" class="transition-colors hover:text-accent">
-        Start a conversation →
-      </a>
+      <div class="flex flex-wrap gap-x-7 gap-y-3">
+        <a href="/privacy-policy/" class="transition-colors hover:text-accent">
+          Privacy Policy
+        </a>
+        <a href="/contact/" class="transition-colors hover:text-accent">
+          Start a conversation →
+        </a>
+      </div>
     </div>
   </Container>
 </footer>

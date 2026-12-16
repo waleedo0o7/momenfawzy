@@ -1,0 +1,114 @@
+---
+import Container from '../../components/ui/Container.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import { primaryEmail } from '../../data/contact';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_NAME } from '../../utils/site';
+
+const title = 'Privacy Policy';
+const description =
+  'Learn how the studio handles project inquiries, contact details, and third-party services on this website.';
+---
+
+<BaseLayout {title} {description}>
+  <main id="main-content">
+    <Container width="copy" class="py-[var(--brand-space-section)]">
+      <SectionHeading
+        level={1}
+        {title}
+        description={`This policy explains how ${SITE_NAME} handles information when you visit this website or contact the studio.`}
+      />
+      <p class="mt-5 text-sm text-muted">
+        Last updated <time datetime="2026-12-16">16 December 2026</time>
+      </p>
+
+      <div class="policy-sections mt-10 grid gap-8 text-brand-body leading-7 text-soft">
+        <section>
+          <h2>Project inquiries and direct contact</h2>
+          <p>
+            The project inquiry form asks for your name, email address, phone number, and project
+            details. You can also provide a project location. If you contact us directly by email,
+            phone, WhatsApp, or social media, we receive the contact information and details you
+            share through that channel. We use this information to respond to and follow up on your
+            inquiry.
+          </p>
+          <p>
+            When you select Send via WhatsApp, the website opens a WhatsApp link containing the
+            details you entered. WhatsApp receives those details when the link opens. The studio
+            receives your message once you send it in WhatsApp. See the{' '}
+            <a href="https://www.whatsapp.com/legal/privacy-policy">WhatsApp Privacy Policy</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2>Technical information</h2>
+          <p>
+            The web hosting service may record technical information such as your IP address,
+            browser information, pages requested, and the date and time of requests. These logs can
+            help operate, secure, and troubleshoot the website.
+          </p>
+        </section>
+
+        <section>
+          <h2>Cookies and third-party services</h2>
+          <p>
+            The website currently runs without first-party analytics or advertising tracking.
+            Third-party services may use cookies or similar technology and collect information such
+            as your IP address and interactions when their content loads or you visit their sites.
+          </p>
+          <p>
+            The Contact page connects to Google Maps when its embedded map loads. The Media Center
+            connects to YouTube in privacy-enhanced mode when you choose to play a video. See the{' '}
+            <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for how Google
+            handles information across these services.
+          </p>
+          <p>
+            Links to external services such as social networks and WhatsApp take you to sites
+            governed by their own privacy policies.
+          </p>
+        </section>
+
+        <section>
+          <h2>Retention and privacy requests</h2>
+          <p>
+            How long inquiry information is kept depends on what is needed to respond or follow up,
+            whether the inquiry becomes a project, and any applicable recordkeeping obligations.
+          </p>
+          <p>
+            For questions about this policy or to ask about accessing, correcting, or deleting
+            personal information you shared with the studio, email{' '}
+            <a href={primaryEmail.href}>{primaryEmail.address}</a>.
+          </p>
+        </section>
+      </div>
+    </Container>
+  </main>
+</BaseLayout>
+
+<style>
+  .policy-sections section {
+    border-top: 1px solid var(--brand-color-border);
+    padding-top: var(--brand-space-5);
+  }
+
+  .policy-sections h2 {
+    margin-bottom: var(--brand-space-3);
+    color: var(--brand-color-text);
+    font-size: var(--brand-text-2xl);
+    line-height: 1.12;
+  }
+
+  .policy-sections p + p {
+    margin-top: var(--brand-space-3);
+  }
+
+  .policy-sections a {
+    color: var(--brand-color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .policy-sections a:hover {
+    color: var(--brand-color-accent-hover);
+  }
+</style>

@@ -183,9 +183,12 @@ const socialProfiles = contactConfig.socials.filter((social) => social.id !== 'w
         <p>
           © {currentYear} {SITE_NAME}
         </p>
-        <a href={website.url} target="_blank" rel="noreferrer">
-          {websiteLabel} ↗
-        </a>
+        <div class="flex flex-wrap gap-x-4 gap-y-2">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href={website.url} target="_blank" rel="noreferrer">
+            {websiteLabel} ↗
+          </a>
+        </div>
       </footer>
     </main>
     <WhatsAppButton />
